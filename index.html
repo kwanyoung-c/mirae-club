@@ -923,6 +923,176 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     body.viewer-mode-active .admin-only-ctrl {
       display: none !important;
     }
+
+    /* =====================================================================
+       모바일 / 좁은 세로 화면 전용 반응형 최적화 (PC 901px 이상은 기존 100% 유지)
+    ===================================================================== */
+    @media (max-width: 900px) {
+      html, body {
+        height: auto !important;
+        min-height: 100dvh;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      /* 헤더를 2줄로 깔끔하게 정리하여 클럽명 잘림 방지 */
+      header {
+        position: sticky;
+        top: 0;
+        flex-wrap: wrap;
+        row-gap: 6px;
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
+      }
+
+      /* 대시보드를 자연스러운 세로 스크롤 스택으로 전환 */
+      #dashboard-view {
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto !important;
+        overflow: visible !important;
+        flex: none !important;
+        gap: 10px !important;
+        padding-bottom: 24px !important;
+      }
+
+      #dashboard-view > section {
+        overflow: visible !important;
+        height: auto !important;
+        flex: none !important;
+      }
+
+      #courts-and-queues-container {
+        overflow: visible !important;
+        height: auto !important;
+        gap: 8px !important;
+      }
+
+      /* 코트 행 & 대기열 행: 좌측 라벨을 상단 바 형태로 올려 4명 카드 폭을 최대한 확보 */
+      .court-row-box,
+      .queue-row-box {
+        flex: none !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+        padding: 7px !important;
+      }
+
+      .court-side-panel,
+      .queue-side-panel {
+        width: 100% !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 4px 8px !important;
+        gap: 6px !important;
+      }
+
+      .court-side-panel .court-side-btns {
+        width: auto !important;
+        display: flex !important;
+        gap: 4px !important;
+      }
+      .court-side-panel .court-side-btns button {
+        padding: 2px 8px !important;
+      }
+
+      /* 코트 / 대기열 선수 카드: 360px 스마트폰에서도 이름 3글자 + 급수 + 게임수가 안 겹치게 */
+      .court-slot-cell {
+        min-height: 62px !important;
+      }
+      .queue-slot-cell {
+        min-height: 50px !important;
+      }
+
+      .court-player-card {
+        padding: 4px 4px !important;
+        gap: 3px !important;
+      }
+      .court-player-card .card-top-meta {
+        gap: 2px !important;
+      }
+      .court-player-card .card-grade-badge {
+        font-size: 9px !important;
+        padding: 1px 4px !important;
+      }
+      .court-player-card .card-games-text {
+        font-size: 9px !important;
+      }
+
+      .queue-player-card {
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        padding: 4px 3px !important;
+        gap: 2px !important;
+      }
+      .queue-player-card .queue-card-meta {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 4px !important;
+      }
+
+      .court-name-lg,
+      .court-name-sm {
+        font-size: clamp(13px, 3.8vw, 17px) !important;
+        line-height: 1.1;
+      }
+      .queue-name-lg,
+      .queue-name-sm {
+        font-size: clamp(12.5px, 3.5vw, 15.5px) !important;
+        line-height: 1.1;
+      }
+      .name-two-char {
+        width: 2.15em;
+      }
+
+      .vs-badge-cell {
+        padding-left: 1px !important;
+        padding-right: 1px !important;
+      }
+      .vs-badge-cell span {
+        font-size: 9px !important;
+        padding: 1px 3px !important;
+      }
+
+      /* 우측 패널(대기명단 · 휴식 · 경기참여현황 · 공지) 모바일 높이 확보 */
+      .mobile-panel-auto {
+        flex: none !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      #male-pool-list,
+      #female-pool-list {
+        max-height: 220px;
+      }
+      #rest-pool-list {
+        height: auto !important;
+        max-height: 130px !important;
+        min-height: 48px;
+      }
+      .mobile-bottom-card {
+        min-height: 190px;
+        max-height: 300px;
+      }
+
+      /* 출석부 탭 모바일 스크롤 및 테이블 고정열 폭 축소 */
+      #attendance-view {
+        height: auto !important;
+        overflow: visible !important;
+        flex: none !important;
+        padding-bottom: 24px !important;
+      }
+      #att-table-wrapper {
+        min-height: 55vh;
+        max-height: 70vh;
+      }
+      .att-sticky-l1 { left: 0; width: 26px !important; min-width: 26px !important; }
+      .att-sticky-l2 { left: 26px; width: 108px !important; min-width: 108px !important; }
+      .att-sticky-l3 { left: 134px; width: 38px !important; min-width: 38px !important; }
+      .att-sticky-l4 { left: 172px; width: 42px !important; min-width: 42px !important; }
+    }
   </style>
 </head>
 <body class="flex flex-col h-[100dvh] w-screen overflow-hidden text-slate-900">
@@ -935,22 +1105,22 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   ====================================================================== -->
   <header class="shrink-0 bg-slate-900 text-white px-3 py-1.5 flex items-center justify-between gap-2 border-b border-slate-800 shadow-md z-30">
     <!-- 좌측: 클럽명 · 시계 · 출석 요약 · 메인 탭 전환 -->
-    <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+    <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 max-md:w-full max-md:justify-between">
       <div class="flex items-center gap-1.5 min-w-0">
         <span class="text-lg leading-none shrink-0">🏸</span>
         <h1 id="club-title" class="text-sm sm:text-base font-black tracking-tight text-amber-300 truncate">미래 배드민턴 클럽</h1>
       </div>
 
-      <span id="live-clock" class="text-xs font-bold text-slate-300 tabular-nums hidden sm:inline shrink-0">오후 08:50</span>
+      <span id="live-clock" class="text-xs font-bold text-slate-300 tabular-nums hidden sm:inline shrink-0">오후 09:11</span>
 
       <!-- 출석 요약 배지 -->
-      <div class="px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-[11px] sm:text-xs font-bold text-slate-200 hidden md:flex items-center gap-1.5 shrink-0">
+      <div class="px-2 sm:px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-[10.5px] sm:text-xs font-bold text-slate-200 flex items-center gap-1.5 shrink-0">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
         <span id="attendance-summary">출석 16 | 남 8 · 여 8</span>
       </div>
 
       <!-- 메인 페이지 전환 탭 (코트 현황판 ↔ 학교 출석부) -->
-      <div class="flex items-center bg-slate-800 border border-slate-700 rounded-lg p-0.5 text-[11px] font-extrabold shrink-0">
+      <div class="hidden md:flex items-center bg-slate-800 border border-slate-700 rounded-lg p-0.5 text-[11px] font-extrabold shrink-0">
         <button id="nav-tab-board" onclick="switchMainView('board')" class="px-2.5 py-1 rounded-md bg-emerald-600 text-white shadow-sm transition flex items-center gap-1">
           <span>🏸</span><span>현황판</span>
         </button>
@@ -960,8 +1130,19 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       </div>
     </div>
 
-    <!-- 우측: 빠른 코트 수 전환 [2] [3] [4] + 액션 버튼 -->
-    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+    <!-- 우측: 모바일용 탭 + 빠른 코트 수 전환 [2] [3] [4] + 액션 버튼 -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 max-md:w-full max-md:justify-between max-md:overflow-x-auto">
+      <!-- 모바일 전용 탭 (2번째 줄 좌측 배치) -->
+      <div class="flex md:hidden items-center bg-slate-800 border border-slate-700 rounded-lg p-0.5 text-[11px] font-extrabold shrink-0">
+        <button id="nav-tab-board-m" onclick="switchMainView('board')" class="px-2.5 py-1 rounded-md bg-emerald-600 text-white shadow-sm transition flex items-center gap-1">
+          <span>🏸</span><span>현황판</span>
+        </button>
+        <button id="nav-tab-attendance-m" onclick="switchMainView('attendance')" class="px-2.5 py-1 rounded-md text-slate-300 hover:text-white hover:bg-slate-700 transition flex items-center gap-1">
+          <span>📅</span><span>출석부</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
       <!-- 빠른 코트 수 전환 버튼 그룹 (현황판 탭 & 운영진 전용) -->
       <div class="board-only-ctrl admin-only-ctrl flex items-center bg-slate-800 border border-slate-700 rounded-lg p-0.5 text-[11px] font-extrabold">
         <span class="px-1.5 text-slate-400 hidden lg:inline">코트</span>
@@ -988,13 +1169,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       <!-- 클라우드 실시간 동기화 상태 버튼 -->
       <button id="cloud-status-btn" onclick="openCloudModal()" title="클라우드 실시간 동기화 및 웹 배포 설정" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-extrabold transition flex items-center gap-1.5">
-        <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-        <span id="cloud-status-label" class="hidden md:inline">동기화됨</span>
+        <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+        <span id="cloud-status-label" class="hidden md:inline">로컬</span>
       </button>
 
       <!-- 운영진 잠금 / 조회 전용 전환 버튼 -->
-      <button id="admin-lock-btn" onclick="onAdminLockBtnClick()" title="운영진 모드 / 회원 보기전용 모드 전환" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/50 text-emerald-200 text-[11px] font-extrabold transition flex items-center gap-1">
-        <span id="admin-lock-icon">🔑</span>
+      <button id="admin-lock-btn" onclick="onAdminLockBtnClick()" title="운영진 모드 / 회원 보기전용 모드 전환" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-[11px] font-extrabold transition flex items-center gap-1">
+        <span id="admin-lock-icon">🔓</span>
         <span id="admin-lock-label" class="hidden lg:inline">운영진</span>
       </button>
 
@@ -1005,6 +1186,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <button onclick="toggleFullscreen()" title="전체화면 전환" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 flex items-center justify-center transition">
         ⛶
       </button>
+      </div>
     </div>
   </header>
 
@@ -1031,12 +1213,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     <section class="min-h-0 min-w-0 flex flex-col gap-2 overflow-hidden">
 
       <!-- (1) 남/여 대기 명단 (상단 58% 비중, 7행 표시 최적화) -->
-      <div class="min-h-0 bg-white rounded-xl shadow-sm border border-slate-300/90 flex flex-col overflow-hidden" style="flex: 58 1 0%;">
+      <div class="mobile-panel-auto min-h-0 bg-white rounded-xl shadow-sm border border-slate-300/90 flex flex-col overflow-hidden" style="flex: 58 1 0%;">
         <!-- 대기 명단 헤더 -->
         <div class="px-2.5 py-1 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 shrink-0">
           <div class="flex items-center gap-1.5">
             <span class="font-extrabold text-xs text-slate-800">대기 명단</span>
-            <span id="pool-total-badge" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-extrabold">3명</span>
+            <span id="pool-total-badge" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-extrabold">1명</span>
           </div>
           <!-- 정렬 탭 -->
           <div class="inline-flex bg-slate-200/80 rounded-lg p-0.5 text-[10px] font-bold">
@@ -1046,15 +1228,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           </div>
         </div>
 
-        <!-- 남/여 2분할 (각 3열 고정 그리드) -->
-        <div class="flex-1 min-h-0 grid grid-cols-2 divide-x divide-slate-200 overflow-hidden">
+        <!-- 남/여 2분할 (PC: 좌우 2단 각 3열, 모바일: 위아래 1단 각 3열로 카드 폭 확보) -->
+        <div class="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200 overflow-hidden">
           <!-- 남성 대기함 -->
           <div id="male-pool-zone" ondragover="onZoneDragOver(event)" ondragleave="onZoneDragLeave(event)" ondrop="onPoolDrop(event)" onclick="onPoolZoneClick()" class="min-h-0 flex flex-col overflow-hidden transition">
             <div class="px-2 py-1 bg-blue-50/70 border-b border-blue-100 flex items-center justify-between shrink-0">
               <span class="text-[11px] font-extrabold text-blue-700 flex items-center gap-1">
                 <span class="w-2 h-2 rounded-full bg-blue-500"></span>남성 대기
               </span>
-              <span id="male-pool-count" class="text-[11px] font-extrabold text-blue-600 tabular-nums">1명</span>
+              <span id="male-pool-count" class="text-[11px] font-extrabold text-blue-600 tabular-nums">0명</span>
             </div>
             <div id="male-pool-list" class="flex-1 min-h-0 p-1.5 grid grid-cols-3 gap-1 content-start overflow-y-auto"></div>
           </div>
@@ -1065,7 +1247,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <span class="text-[11px] font-extrabold text-rose-600 flex items-center gap-1">
                 <span class="w-2 h-2 rounded-full bg-rose-500"></span>여성 대기
               </span>
-              <span id="female-pool-count" class="text-[11px] font-extrabold text-rose-600 tabular-nums">2명</span>
+              <span id="female-pool-count" class="text-[11px] font-extrabold text-rose-600 tabular-nums">1명</span>
             </div>
             <div id="female-pool-list" class="flex-1 min-h-0 p-1.5 grid grid-cols-3 gap-1 content-start overflow-y-auto"></div>
           </div>
@@ -1083,8 +1265,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             </div>
             <span class="text-[10px] font-bold text-amber-800/80 hidden sm:inline">자동매칭 제외 · 더블클릭 시 복귀</span>
           </div>
-          <!-- 정확히 1행(39px 카드 + 위아래 4px 패딩 = 47px) 고정 높이 -->
-          <div id="rest-pool-list" class="h-[47px] max-h-[47px] px-1.5 py-1 grid grid-cols-5 gap-1 content-start overflow-y-auto"></div>
+          <!-- 정확히 1행(39px 카드 + 위아래 4px 패딩 = 47px) 고정 높이 (모바일은 3열 자동 확장) -->
+          <div id="rest-pool-list" class="h-[47px] max-h-[47px] px-1.5 py-1 grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-1 content-start overflow-y-auto"></div>
         </div>
 
         <!-- 귀가 / 퇴장 처리 드롭존 -->
@@ -1095,12 +1277,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </div>
       </div>
 
-      <!-- (3) 하단: 경기 참여 현황 (좌) + 공지사항 및 메모 (우) (42% 비중) -->
-      <div class="min-h-0 grid grid-cols-2 gap-2 overflow-hidden" style="flex: 42 1 0%;">
+      <!-- (3) 하단: 경기 참여 현황 (좌) + 공지사항 및 메모 (우) (42% 비중, 모바일은 1열 스택) -->
+      <div class="mobile-panel-auto min-h-0 grid grid-cols-1 md:grid-cols-2 gap-2 overflow-hidden" style="flex: 42 1 0%;">
         <!-- 경기 참여 현황 -->
-        <div class="min-h-0 bg-white rounded-xl shadow-sm border border-slate-300/90 flex flex-col overflow-hidden">
+        <div class="mobile-bottom-card min-h-0 bg-white rounded-xl shadow-sm border border-slate-300/90 flex flex-col overflow-hidden">
           <div class="px-2.5 py-1 bg-slate-800 text-white flex items-center justify-between gap-1 shrink-0">
-            <span class="text-[11px] font-extrabold truncate">📋 경기 참여 현황 (<span id="history-count">2</span>)</span>
+            <span class="text-[11px] font-extrabold truncate">📋 경기 참여 현황 (<span id="history-count">1</span>)</span>
             <div class="flex items-center gap-1 shrink-0">
               <button onclick="openHistoryModal()" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-[10px] font-bold text-slate-200 transition" title="완료된 개별 경기 목록 조회 및 취소">내역</button>
               <button onclick="clearHistory()" class="admin-only-ctrl px-1.5 py-0.5 rounded hover:bg-slate-700 text-[10px] font-bold text-slate-300 hover:text-white transition">비우기</button>
@@ -1114,7 +1296,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </div>
 
         <!-- 공지사항 및 메모 -->
-        <div class="min-h-0 bg-white rounded-xl shadow-sm border border-slate-300/90 flex flex-col overflow-hidden">
+        <div class="mobile-bottom-card min-h-0 bg-white rounded-xl shadow-sm border border-slate-300/90 flex flex-col overflow-hidden">
           <div class="px-2.5 py-1 bg-emerald-900 text-white flex items-center justify-between shrink-0">
             <span class="text-[11px] font-extrabold">📌 공지사항 및 메모</span>
             <span id="request-count" class="text-[10px] font-bold text-emerald-200">메모 2건</span>
@@ -1581,13 +1763,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <!-- 현재 연결 상태 배너 -->
         <div id="cloud-modal-banner" class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span id="cloud-banner-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span id="cloud-banner-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
             <div>
-              <div id="cloud-banner-title" class="font-extrabold text-slate-800">클라우드 자동 동기화 연결됨 (방: mirae-club)</div>
-              <div id="cloud-banner-sub" class="text-[11px] text-slate-500 font-semibold">마지막 동기화: 20:50:24 · HTTPS 자동 동기화(GitHub 배포 시 즉시 실시간 전환)</div>
+              <div id="cloud-banner-title" class="font-extrabold text-slate-800">현재 오프라인(로컬) 모드로 동작 중</div>
+              <div id="cloud-banner-sub" class="text-[11px] text-slate-500 font-semibold">Supabase 연결 정보를 입력하면 여러 기기에서 실시간으로 공유됩니다.</div>
             </div>
           </div>
-          <button id="cloud-pull-btn" onclick="manualCloudPull()" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-[11px] font-extrabold transition">
+          <button id="cloud-pull-btn" onclick="manualCloudPull()" class="hidden px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-[11px] font-extrabold transition">
             🔄 지금 불러오기
           </button>
         </div>
@@ -3407,13 +3589,13 @@ end $$;</pre>
         el.style.fontSize = '';
         const box = el.parentElement;
         if (!box) return;
-        const avail = box.clientWidth - 6;
-        if (avail <= 20) return;
+        const avail = box.clientWidth - 4;
+        if (avail <= 16) return;
         const baseFont = parseFloat(window.getComputedStyle(el).fontSize);
         if (!baseFont || Number.isNaN(baseFont)) return;
         const scrollW = el.scrollWidth;
         if (scrollW > avail) {
-          const nextSize = Math.max(11, Math.floor(baseFont * (avail / scrollW) * 10) / 10);
+          const nextSize = Math.max(10, Math.floor(baseFont * (avail / scrollW) * 10) / 10);
           el.style.fontSize = `${nextSize}px`;
         }
       });
@@ -3618,13 +3800,14 @@ end $$;</pre>
     function renderCourtSlotCard(playerId, kind, rowIdx, slotIdx, isCompact) {
       const teamLabel = slotIdx < 2 ? '1팀' : '2팀';
       const emptyBorder = slotIdx < 2 ? 'border-blue-200/90 bg-blue-50/35 text-blue-300' : 'border-rose-200/90 bg-rose-50/35 text-rose-300';
+      const slotHeightCls = kind === 'court' ? 'court-slot-cell' : 'queue-slot-cell';
 
       if (!playerId) {
         return `
           <div ondragover="onZoneDragOver(event)" ondragleave="onZoneDragLeave(event)"
                ondrop="onSlotDrop(event, '${kind}', ${rowIdx}, ${slotIdx})"
                onclick="onSlotClick('${kind}', ${rowIdx}, ${slotIdx}, event)"
-               class="h-full min-h-0 min-w-0 rounded-xl border-2 border-dashed ${emptyBorder} flex items-center justify-center text-xs font-extrabold cursor-pointer hover:bg-emerald-50/60 transition">
+               class="${slotHeightCls} h-full min-h-0 min-w-0 rounded-xl border-2 border-dashed ${emptyBorder} flex items-center justify-center text-xs font-extrabold cursor-pointer hover:bg-emerald-50/60 transition">
             ${teamLabel}
           </div>`;
       }
@@ -3645,12 +3828,12 @@ end $$;</pre>
                ondragover="onZoneDragOver(event)" ondragleave="onZoneDragLeave(event)"
                ondrop="onSlotDrop(event, 'court', ${rowIdx}, ${slotIdx})"
                onclick="onPlayerClick('${m.id}', event)"
-               class="relative h-full min-h-0 min-w-0 rounded-xl border ${cardBg} text-white px-2 py-1 flex flex-col justify-between ${admin ? 'cursor-pointer' : 'cursor-default'} shadow-sm transition ${isSelected ? 'player-selected' : ''}">
+               class="court-slot-cell court-player-card relative h-full min-h-0 min-w-0 rounded-xl border ${cardBg} text-white px-2 py-1 flex flex-col justify-between ${admin ? 'cursor-pointer' : 'cursor-default'} shadow-sm transition ${isSelected ? 'player-selected' : ''}">
             <!-- 상단 바: 연령+급수 배지 / 게임수 + 복귀 X -->
-            <div class="flex items-center justify-between gap-1 shrink-0">
-              <span class="px-1.5 py-0.5 rounded-md text-[10px] sm:text-[11px] font-black leading-none shadow-sm ${gradeCls}">${getAgeGradeLabel(m)}</span>
+            <div class="card-top-meta flex items-center justify-between gap-1 shrink-0">
+              <span class="card-grade-badge px-1.5 py-0.5 rounded-md text-[10px] sm:text-[11px] font-black leading-none shadow-sm ${gradeCls}">${getAgeGradeLabel(m)}</span>
               <div class="flex items-center gap-1">
-                <span class="text-[10px] sm:text-[11px] font-extrabold text-white/90 tabular-nums">${m.games}G</span>
+                <span class="card-games-text text-[10px] sm:text-[11px] font-extrabold text-white/90 tabular-nums">${m.games}G</span>
                 ${admin ? `<button onclick="returnPlayerToPool('${m.id}', event)" title="대기 명단으로 복귀"
                         class="w-4 h-4 rounded-full bg-white/20 hover:bg-white/35 text-white text-[11px] font-black flex items-center justify-center leading-none">×</button>` : ''}
               </div>
@@ -3662,18 +3845,18 @@ end $$;</pre>
           </div>`;
       }
 
-      // 대기열 카드 (슬림 1줄형 + 2배 가독성 이름)
+      // 대기열 카드 (PC: 슬림 1줄형 / 모바일: 이름 위 + 급수·게임수 아래 2단형)
       const qNameCls = isCompact ? 'queue-name-sm' : 'queue-name-lg';
       return `
         <div draggable="${admin ? 'true' : 'false'}" ondragstart="onDragStart(event, '${m.id}')" ondragend="onDragEnd()"
              ondragover="onZoneDragOver(event)" ondragleave="onZoneDragLeave(event)"
              ondrop="onSlotDrop(event, 'queue', ${rowIdx}, ${slotIdx})"
              onclick="onPlayerClick('${m.id}', event)"
-             class="relative h-full min-h-0 min-w-0 rounded-lg border ${cardBg} text-white px-1.5 py-0.5 flex items-center justify-between gap-1 ${admin ? 'cursor-pointer' : 'cursor-default'} shadow-sm transition ${isSelected ? 'player-selected' : ''}">
-          <div class="flex-1 min-w-0 flex items-center justify-center overflow-hidden">
+             class="queue-slot-cell queue-player-card relative h-full min-h-0 min-w-0 rounded-lg border ${cardBg} text-white px-1.5 py-0.5 flex items-center justify-between gap-1 ${admin ? 'cursor-pointer' : 'cursor-default'} shadow-sm transition ${isSelected ? 'player-selected' : ''}">
+          <div class="flex-1 min-w-0 w-full flex items-center justify-center overflow-hidden">
             <span class="game-order-name font-black text-white whitespace-nowrap ${qNameCls}">${formatDisplayName(m.name)}</span>
           </div>
-          <div class="flex flex-col items-end justify-center gap-0.5 shrink-0 leading-none">
+          <div class="queue-card-meta flex flex-col items-end justify-center gap-0.5 shrink-0 leading-none">
             <span class="px-1 py-0.5 rounded text-[9px] font-black leading-none ${gradeCls}">${getAgeGradeLabel(m)}</span>
             <span class="text-[9px] font-extrabold text-white/90 tabular-nums">${m.games}G</span>
           </div>
@@ -3697,9 +3880,9 @@ end $$;</pre>
         const c = state.courts[i];
         const hasPlayers = c.slots.some(Boolean);
         html += `
-          <div class="min-h-0 rounded-xl border ${hasPlayers ? 'border-emerald-400 court-bg bg-white' : 'border-slate-200 bg-white'} px-1.5 py-1 flex items-stretch gap-1.5 shadow-sm" style="flex: 1.45 1 0%;">
-            <!-- 좌측 코트 정보 & 버튼 -->
-            <div class="w-[74px] sm:w-[82px] shrink-0 rounded-lg border ${hasPlayers ? 'border-emerald-200 bg-emerald-50/70' : 'border-slate-200 bg-slate-50'} px-1 py-1 flex flex-col items-center ${admin ? 'justify-between' : 'justify-center gap-1'} text-center">
+          <div class="court-row-box min-h-0 rounded-xl border ${hasPlayers ? 'border-emerald-400 court-bg bg-white' : 'border-slate-200 bg-white'} px-1.5 py-1 flex items-stretch gap-1.5 shadow-sm" style="flex: 1.45 1 0%;">
+            <!-- 좌측 코트 정보 & 버튼 (모바일에서는 상단 바 형태로 자동 전환) -->
+            <div class="court-side-panel w-[74px] sm:w-[82px] shrink-0 rounded-lg border ${hasPlayers ? 'border-emerald-200 bg-emerald-50/70' : 'border-slate-200 bg-slate-50'} px-1 py-1 flex flex-col items-center ${admin ? 'justify-between' : 'justify-center gap-1'} text-center">
               <div class="flex items-center gap-1">
                 <span class="w-2 h-2 rounded-full ${hasPlayers ? 'bg-emerald-500 animate-pulse' : 'bg-slate-300'}"></span>
                 <span class="text-xs font-black text-slate-800">${c.id}코트</span>
@@ -3707,7 +3890,7 @@ end $$;</pre>
               <div id="court-timer-${c.id}" class="text-[11px] font-black tabular-nums ${hasPlayers ? 'text-emerald-700' : 'text-slate-400'}">
                 ${hasPlayers && c.startedAt ? formatMMSS(Date.now() - c.startedAt) : '대기중'}
               </div>
-              ${admin ? `<div class="w-full grid grid-cols-2 gap-0.5">
+              ${admin ? `<div class="court-side-btns w-full grid grid-cols-2 gap-0.5">
                 <button onclick="finishCourt(${i})" ${hasPlayers ? '' : 'disabled'}
                         class="py-0.5 rounded text-[10px] font-extrabold transition ${hasPlayers ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
                   종료
@@ -3723,7 +3906,7 @@ end $$;</pre>
             <div class="flex-1 min-w-0 grid grid-cols-[1fr_1fr_auto_1fr_1fr] gap-1 items-stretch">
               ${renderCourtSlotCard(c.slots[0], 'court', i, 0, isCompact)}
               ${renderCourtSlotCard(c.slots[1], 'court', i, 1, isCompact)}
-              <div class="flex items-center justify-center px-0.5">
+              <div class="vs-badge-cell flex items-center justify-center px-0.5">
                 <span class="px-1 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-black">VS</span>
               </div>
               ${renderCourtSlotCard(c.slots[2], 'court', i, 2, isCompact)}
@@ -3737,19 +3920,21 @@ end $$;</pre>
         const row = state.queues[q];
         const hasPlayers = row.slots.some(Boolean);
         html += `
-          <div class="min-h-0 rounded-xl border ${hasPlayers ? 'border-slate-300 bg-white' : 'border-slate-200/80 bg-white/80'} px-1.5 py-1 flex items-stretch gap-1.5" style="flex: 0.72 1 0%;">
-            <div class="w-[74px] sm:w-[82px] shrink-0 flex items-center ${admin ? 'justify-between' : 'justify-center'} gap-0.5 px-0.5">
+          <div class="queue-row-box min-h-0 rounded-xl border ${hasPlayers ? 'border-slate-300 bg-white' : 'border-slate-200/80 bg-white/80'} px-1.5 py-1 flex items-stretch gap-1.5" style="flex: 0.72 1 0%;">
+            <div class="queue-side-panel w-[74px] sm:w-[82px] shrink-0 flex items-center ${admin ? 'justify-between' : 'justify-center'} gap-0.5 px-0.5">
               <span class="text-[11px] font-extrabold text-slate-700 whitespace-nowrap">대기 ${q + 1}</span>
-              ${admin ? `<button onclick="enterQueueToCourt(${q})" ${hasPlayers ? '' : 'disabled'}
-                      class="px-1.5 py-0.5 rounded text-[10px] font-extrabold transition shrink-0 ${hasPlayers ? 'bg-slate-800 hover:bg-emerald-600 text-white' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}">
-                입장→
-              </button>
-              ${hasPlayers ? `<button onclick="clearQueue(${q})" title="대기줄 비우기" class="text-slate-400 hover:text-rose-500 text-xs font-black leading-none">×</button>` : `<span class="w-2"></span>`}` : ''}
+              ${admin ? `<div class="flex items-center gap-1">
+                <button onclick="enterQueueToCourt(${q})" ${hasPlayers ? '' : 'disabled'}
+                        class="px-1.5 py-0.5 rounded text-[10px] font-extrabold transition shrink-0 ${hasPlayers ? 'bg-slate-800 hover:bg-emerald-600 text-white' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}">
+                  입장→
+                </button>
+                ${hasPlayers ? `<button onclick="clearQueue(${q})" title="대기줄 비우기" class="text-slate-400 hover:text-rose-500 text-xs font-black leading-none">×</button>` : `<span class="w-2"></span>`}
+              </div>` : ''}
             </div>
             <div class="flex-1 min-w-0 grid grid-cols-[1fr_1fr_auto_1fr_1fr] gap-1 items-stretch">
               ${renderCourtSlotCard(row.slots[0], 'queue', q, 0, isCompact)}
               ${renderCourtSlotCard(row.slots[1], 'queue', q, 1, isCompact)}
-              <div class="flex items-center justify-center px-0.5">
+              <div class="vs-badge-cell flex items-center justify-center px-0.5">
                 <span class="text-[10px] font-black text-slate-400">VS</span>
               </div>
               ${renderCourtSlotCard(row.slots[2], 'queue', q, 2, isCompact)}
@@ -4443,23 +4628,23 @@ end $$;</pre>
       currentView = viewName === 'attendance' ? 'attendance' : 'board';
       const boardEl = document.getElementById('dashboard-view');
       const attEl = document.getElementById('attendance-view');
-      const tabBoard = document.getElementById('nav-tab-board');
-      const tabAtt = document.getElementById('nav-tab-attendance');
+      const tabBoards = [document.getElementById('nav-tab-board'), document.getElementById('nav-tab-board-m')].filter(Boolean);
+      const tabAtts = [document.getElementById('nav-tab-attendance'), document.getElementById('nav-tab-attendance-m')].filter(Boolean);
       const boardOnlyCtrls = document.querySelectorAll('.board-only-ctrl');
 
       if (currentView === 'attendance') {
         boardEl?.classList.add('hidden');
         attEl?.classList.remove('hidden');
         boardOnlyCtrls.forEach(el => el.classList.add('hidden'));
-        if (tabBoard) tabBoard.className = 'px-2.5 py-1 rounded-md text-slate-300 hover:text-white hover:bg-slate-700 transition flex items-center gap-1';
-        if (tabAtt) tabAtt.className = 'px-2.5 py-1 rounded-md bg-indigo-600 text-white shadow-sm transition flex items-center gap-1';
+        tabBoards.forEach(b => { b.className = 'px-2.5 py-1 rounded-md text-slate-300 hover:text-white hover:bg-slate-700 transition flex items-center gap-1'; });
+        tabAtts.forEach(b => { b.className = 'px-2.5 py-1 rounded-md bg-indigo-600 text-white shadow-sm transition flex items-center gap-1'; });
         renderAttendanceView();
       } else {
         attEl?.classList.add('hidden');
         boardEl?.classList.remove('hidden');
         boardOnlyCtrls.forEach(el => el.classList.remove('hidden'));
-        if (tabBoard) tabBoard.className = 'px-2.5 py-1 rounded-md bg-emerald-600 text-white shadow-sm transition flex items-center gap-1';
-        if (tabAtt) tabAtt.className = 'px-2.5 py-1 rounded-md text-slate-300 hover:text-white hover:bg-slate-700 transition flex items-center gap-1';
+        tabBoards.forEach(b => { b.className = 'px-2.5 py-1 rounded-md bg-emerald-600 text-white shadow-sm transition flex items-center gap-1'; });
+        tabAtts.forEach(b => { b.className = 'px-2.5 py-1 rounded-md text-slate-300 hover:text-white hover:bg-slate-700 transition flex items-center gap-1'; });
         scheduleFitGameOrderNames();
       }
     }
