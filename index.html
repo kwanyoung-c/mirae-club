@@ -1111,7 +1111,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <h1 id="club-title" class="text-sm sm:text-base font-black tracking-tight text-amber-300 truncate">미래 배드민턴 클럽</h1>
       </div>
 
-      <span id="live-clock" class="text-xs font-bold text-slate-300 tabular-nums hidden sm:inline shrink-0">오후 09:11</span>
+      <span id="live-clock" class="text-xs font-bold text-slate-300 tabular-nums hidden sm:inline shrink-0">오후 09:24</span>
 
       <!-- 출석 요약 배지 -->
       <div class="px-2 sm:px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-[10.5px] sm:text-xs font-bold text-slate-200 flex items-center gap-1.5 shrink-0">
@@ -1169,14 +1169,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       <!-- 클라우드 실시간 동기화 상태 버튼 -->
       <button id="cloud-status-btn" onclick="openCloudModal()" title="클라우드 실시간 동기화 및 웹 배포 설정" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-extrabold transition flex items-center gap-1.5">
-        <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
-        <span id="cloud-status-label" class="hidden md:inline">로컬</span>
+        <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="cloud-status-label" class="hidden md:inline">동기화됨</span>
       </button>
 
       <!-- 운영진 잠금 / 조회 전용 전환 버튼 -->
-      <button id="admin-lock-btn" onclick="onAdminLockBtnClick()" title="운영진 모드 / 회원 보기전용 모드 전환" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-[11px] font-extrabold transition flex items-center gap-1">
-        <span id="admin-lock-icon">🔓</span>
-        <span id="admin-lock-label" class="hidden lg:inline">운영진</span>
+      <button id="admin-lock-btn" onclick="onAdminLockBtnClick()" title="운영진 모드 / 회원 보기전용 모드 전환" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/60 text-amber-200 text-[11px] font-extrabold transition flex items-center gap-1">
+        <span id="admin-lock-icon">👀</span>
+        <span id="admin-lock-label" class="hidden lg:inline">보기전용</span>
       </button>
 
       <button onclick="openModal('settings-modal')" title="설정" class="admin-only-ctrl w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 flex items-center justify-center transition">
@@ -1218,7 +1218,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <div class="px-2.5 py-1 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 shrink-0">
           <div class="flex items-center gap-1.5">
             <span class="font-extrabold text-xs text-slate-800">대기 명단</span>
-            <span id="pool-total-badge" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-extrabold">1명</span>
+            <span id="pool-total-badge" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-extrabold">11명</span>
           </div>
           <!-- 정렬 탭 -->
           <div class="inline-flex bg-slate-200/80 rounded-lg p-0.5 text-[10px] font-bold">
@@ -1236,7 +1236,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <span class="text-[11px] font-extrabold text-blue-700 flex items-center gap-1">
                 <span class="w-2 h-2 rounded-full bg-blue-500"></span>남성 대기
               </span>
-              <span id="male-pool-count" class="text-[11px] font-extrabold text-blue-600 tabular-nums">0명</span>
+              <span id="male-pool-count" class="text-[11px] font-extrabold text-blue-600 tabular-nums">8명</span>
             </div>
             <div id="male-pool-list" class="flex-1 min-h-0 p-1.5 grid grid-cols-3 gap-1 content-start overflow-y-auto"></div>
           </div>
@@ -1247,7 +1247,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <span class="text-[11px] font-extrabold text-rose-600 flex items-center gap-1">
                 <span class="w-2 h-2 rounded-full bg-rose-500"></span>여성 대기
               </span>
-              <span id="female-pool-count" class="text-[11px] font-extrabold text-rose-600 tabular-nums">1명</span>
+              <span id="female-pool-count" class="text-[11px] font-extrabold text-rose-600 tabular-nums">3명</span>
             </div>
             <div id="female-pool-list" class="flex-1 min-h-0 p-1.5 grid grid-cols-3 gap-1 content-start overflow-y-auto"></div>
           </div>
@@ -1282,7 +1282,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <!-- 경기 참여 현황 -->
         <div class="mobile-bottom-card min-h-0 bg-white rounded-xl shadow-sm border border-slate-300/90 flex flex-col overflow-hidden">
           <div class="px-2.5 py-1 bg-slate-800 text-white flex items-center justify-between gap-1 shrink-0">
-            <span class="text-[11px] font-extrabold truncate">📋 경기 참여 현황 (<span id="history-count">1</span>)</span>
+            <span class="text-[11px] font-extrabold truncate">📋 경기 참여 현황 (<span id="history-count">4</span>)</span>
             <div class="flex items-center gap-1 shrink-0">
               <button onclick="openHistoryModal()" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-[10px] font-bold text-slate-200 transition" title="완료된 개별 경기 목록 조회 및 취소">내역</button>
               <button onclick="clearHistory()" class="admin-only-ctrl px-1.5 py-0.5 rounded hover:bg-slate-700 text-[10px] font-bold text-slate-300 hover:text-white transition">비우기</button>
@@ -1307,7 +1307,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <div class="text-[10px] font-extrabold text-slate-600 mb-0.5 flex items-center gap-1">
                 <span>📢</span><span>클럽 공지</span>
               </div>
-              <textarea id="club-notice" rows="3" spellcheck="false" oninput="saveNotice(this.value)" placeholder="클럽 공지사항을 입력하세요..." class="w-full min-h-[62px] px-2 py-1.5 rounded-lg bg-amber-50/70 border border-amber-300/90 text-[11px] font-extrabold text-slate-900 leading-snug resize-none focus:outline-none focus:border-amber-500" tabindex="0"></textarea>
+              <textarea id="club-notice" rows="3" spellcheck="false" oninput="saveNotice(this.value)" placeholder="등록된 공지사항이 없습니다." class="w-full min-h-[62px] px-2 py-1.5 rounded-lg bg-amber-50/70 border border-amber-300/90 text-[11px] font-extrabold text-slate-900 leading-snug resize-none focus:outline-none cursor-default focus:border-amber-300/90" tabindex="-1" readonly=""></textarea>
             </div>
 
             <!-- 하단: 메모 입력 및 목록 -->
@@ -1529,28 +1529,28 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   </div>
 
   <!-- 모달 2: 회원 명부 및 출석 관리 -->
-  <div id="members-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4" onclick="onModalBackdropClick(event, 'members-modal')">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[88dvh] flex flex-col overflow-hidden">
-      <div class="px-5 py-3 bg-indigo-700 text-white flex items-center justify-between shrink-0">
+  <div id="members-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-2 sm:p-4" onclick="onModalBackdropClick(event, 'members-modal')">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[92dvh] sm:max-h-[88dvh] flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-5 py-3 bg-indigo-700 text-white flex items-center justify-between shrink-0">
         <h2 class="text-sm font-extrabold">👥 클럽 회원 명부 및 출석 관리</h2>
         <button onclick="closeModal('members-modal')" class="text-indigo-200 hover:text-white text-xl leading-none">×</button>
       </div>
 
-      <!-- 개별 회원 등록 폼 -->
-      <div class="p-3.5 border-b border-slate-200 bg-slate-50 space-y-2.5 shrink-0">
-        <form onsubmit="addSingleMember(event)" class="grid grid-cols-12 gap-1.5 items-end text-xs">
-          <div class="col-span-4">
+      <!-- 개별 회원 등록 폼 (모바일 2줄 / PC 1줄 자동 전환) -->
+      <div class="p-3 sm:p-3.5 border-b border-slate-200 bg-slate-50 space-y-2.5 shrink-0">
+        <form onsubmit="addSingleMember(event)" class="grid grid-cols-6 sm:grid-cols-12 gap-1.5 items-end text-xs">
+          <div class="col-span-4 sm:col-span-4">
             <label class="block text-[10px] font-bold text-slate-500 mb-0.5">이름</label>
             <input id="m-name" type="text" required="" placeholder="홍길동" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-bold focus:outline-none focus:border-indigo-500">
           </div>
-          <div class="col-span-2">
+          <div class="col-span-2 sm:col-span-2">
             <label class="block text-[10px] font-bold text-slate-500 mb-0.5">성별</label>
             <select id="m-gender" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg bg-white font-bold">
               <option value="M">남성</option>
               <option value="F">여성</option>
             </select>
           </div>
-          <div class="col-span-2">
+          <div class="col-span-2 sm:col-span-2">
             <label class="block text-[10px] font-bold text-slate-500 mb-0.5">연령대</label>
             <select id="m-age" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg bg-white font-bold">
               <option value="10">10대</option>
@@ -1562,7 +1562,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <option value="70">70대</option>
             </select>
           </div>
-          <div class="col-span-2">
+          <div class="col-span-2 sm:col-span-2">
             <label class="block text-[10px] font-bold text-slate-500 mb-0.5">급수</label>
             <select id="m-grade" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg bg-white font-bold">
               <option value="A">A조</option>
@@ -1572,7 +1572,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <option value="초">초심</option>
             </select>
           </div>
-          <div class="col-span-2">
+          <div class="col-span-2 sm:col-span-2">
             <button type="submit" class="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold transition shadow-sm">
               등록
             </button>
@@ -1620,7 +1620,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
         <!-- 검색 + 일괄 출석/퇴장 + 전체삭제 + 백업/불러오기 -->
         <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1">
-          <input id="member-search" type="text" oninput="renderMembersModal()" placeholder="회원 이름 검색..." class="w-40 sm:w-48 px-2.5 py-1 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-indigo-500">
+          <input id="member-search" type="text" oninput="renderMembersModal()" placeholder="회원 이름 검색..." class="w-full sm:w-48 px-2.5 py-1.5 sm:py-1 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-indigo-500">
           <div class="flex flex-wrap items-center gap-1 text-[11px] font-extrabold">
             <button onclick="setAllAttendance(true)" class="px-2 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 transition">전체 출석</button>
             <button onclick="setAllAttendance(false)" class="px-2 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 transition">전체 퇴장</button>
@@ -1635,7 +1635,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       </div>
 
       <!-- 회원 리스트 -->
-      <div id="members-modal-list" class="flex-1 min-h-0 overflow-y-auto p-3 space-y-1.5"></div>
+      <div id="members-modal-list" class="flex-1 min-h-0 overflow-y-auto p-2.5 sm:p-3 space-y-1.5"></div>
     </div>
   </div>
 
@@ -1752,7 +1752,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   </div>
 
   <!-- 모달 5-C: 클라우드 실시간 동기화 & GitHub Pages 배포 센터 -->
-  <div id="cloud-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4 hidden" onclick="onModalBackdropClick(event, 'cloud-modal')">
+  <div id="cloud-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4" onclick="onModalBackdropClick(event, 'cloud-modal')">
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90dvh] flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 bg-sky-700 text-white flex items-center justify-between shrink-0">
         <h2 class="text-sm font-extrabold">☁️ 클라우드 실시간 동기화 &amp; 웹 배포 (Supabase + GitHub Pages)</h2>
@@ -1763,13 +1763,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <!-- 현재 연결 상태 배너 -->
         <div id="cloud-modal-banner" class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span id="cloud-banner-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+            <span id="cloud-banner-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
             <div>
-              <div id="cloud-banner-title" class="font-extrabold text-slate-800">현재 오프라인(로컬) 모드로 동작 중</div>
-              <div id="cloud-banner-sub" class="text-[11px] text-slate-500 font-semibold">Supabase 연결 정보를 입력하면 여러 기기에서 실시간으로 공유됩니다.</div>
+              <div id="cloud-banner-title" class="font-extrabold text-slate-800">클라우드 자동 동기화 연결됨 (방: mirae-club)</div>
+              <div id="cloud-banner-sub" class="text-[11px] text-slate-500 font-semibold">마지막 동기화: 21:24:04 · HTTPS 자동 동기화(GitHub 배포 시 즉시 실시간 전환)</div>
             </div>
           </div>
-          <button id="cloud-pull-btn" onclick="manualCloudPull()" class="hidden px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-[11px] font-extrabold transition">
+          <button id="cloud-pull-btn" onclick="manualCloudPull()" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-[11px] font-extrabold transition">
             🔄 지금 불러오기
           </button>
         </div>
@@ -4121,24 +4121,30 @@ end $$;</pre>
       listEl.innerHTML = filtered.map(m => {
         const gradeCls = GRADE_BADGE[m.grade] || GRADE_BADGE['C'];
         return `
-          <div class="px-3 py-2 rounded-xl border ${m.attending ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 bg-white'} flex items-center justify-between gap-2 text-xs">
-            <div class="flex items-center gap-2 min-w-0">
-              <button onclick="toggleAttendance('${m.id}')"
-                      class="px-2.5 py-1 rounded-lg font-extrabold shrink-0 transition ${m.attending ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-200 hover:bg-slate-300 text-slate-600'}">
-                ${m.attending ? '출석' : '미출석'}
-              </button>
-              <span class="font-extrabold text-slate-900 truncate">${escapeHtml(m.name)}</span>
-              <span class="text-[11px] font-extrabold ${m.gender === 'M' ? 'text-blue-600' : 'text-rose-600'}">${m.gender === 'M' ? '남' : '여'}</span>
-              <span class="px-1.5 py-0.5 rounded text-[10px] font-black ${gradeCls}">${getAgeGradeLabel(m)}</span>
+          <div class="px-2.5 sm:px-3 py-2 rounded-xl border ${m.attending ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 bg-white'} flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+            <!-- 상단(모바일) / 좌측(PC): 출석 버튼 + 전체 이름 + 성별 + 연령/급수 -->
+            <div class="flex items-center justify-between sm:justify-start gap-2 min-w-0">
+              <div class="flex items-center gap-2 min-w-0">
+                <button onclick="toggleAttendance('${m.id}')"
+                        class="px-3 sm:px-2.5 py-1.5 sm:py-1 rounded-lg font-extrabold shrink-0 transition ${m.attending ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-200 hover:bg-slate-300 text-slate-600'}">
+                  ${m.attending ? '출석' : '미출석'}
+                </button>
+                <span class="text-[13.5px] sm:text-xs font-extrabold text-slate-900 whitespace-nowrap">${escapeHtml(m.name)}</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="text-[11px] font-extrabold ${m.gender === 'M' ? 'text-blue-600' : 'text-rose-600'}">${m.gender === 'M' ? '남' : '여'}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-black ${gradeCls}">${getAgeGradeLabel(m)}</span>
+              </div>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <select onchange="updateMemberInfo('${m.id}', 'ageGroup', this.value)" class="px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold">
+            <!-- 하단(모바일) / 우측(PC): 연령대·급수 변경 및 삭제 -->
+            <div class="flex items-center justify-end gap-1.5 pt-1.5 sm:pt-0 border-t sm:border-t-0 border-slate-100 shrink-0">
+              <select onchange="updateMemberInfo('${m.id}', 'ageGroup', this.value)" class="flex-1 sm:flex-none px-2 sm:px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold">
                 ${['10','20','30','40','50','60','70'].map(a => `<option value="${a}" ${m.ageGroup === a ? 'selected' : ''}>${a}대</option>`).join('')}
               </select>
-              <select onchange="updateMemberInfo('${m.id}', 'grade', this.value)" class="px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold">
+              <select onchange="updateMemberInfo('${m.id}', 'grade', this.value)" class="flex-1 sm:flex-none px-2 sm:px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold">
                 ${['A','B','C','D','초'].map(g => `<option value="${g}" ${m.grade === g ? 'selected' : ''}>${g === '초' ? '초심' : g + '조'}</option>`).join('')}
               </select>
-              <button onclick="deleteMember('${m.id}')" class="px-2 py-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 font-bold transition">삭제</button>
+              <button onclick="deleteMember('${m.id}')" class="px-2.5 sm:px-2 py-1 rounded-lg text-slate-500 sm:text-slate-400 hover:text-rose-600 bg-slate-100 sm:bg-transparent hover:bg-rose-50 font-bold transition shrink-0">삭제</button>
             </div>
           </div>`;
       }).join('');
